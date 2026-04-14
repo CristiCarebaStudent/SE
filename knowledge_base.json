@@ -1,0 +1,313 @@
+{
+  "questions": [
+    {
+      "id": "engine_start",
+      "text": "How does the engine respond when you attempt to start the vehicle?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Engine starts normally", "value": "engine_starts_normally" },
+        { "label": "Engine cranks but does not start", "value": "engine_cranks_no_start" },
+        { "label": "Engine cranks very slowly", "value": "engine_slow_crank" },
+        { "label": "No response at all (engine does not crank)", "value": "engine_no_response" },
+        { "label": "Rapid clicking sound only", "value": "engine_clicking_sound" }
+      ]
+    },
+    {
+      "id": "dashboard_warnings",
+      "text": "Which warning lights are currently illuminated on the dashboard?",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        { "label": "Battery / charging indicator", "value": "light_battery" },
+        { "label": "Oil pressure warning", "value": "light_oil_pressure" },
+        { "label": "Engine temperature warning", "value": "light_temperature" },
+        { "label": "Check engine light", "value": "light_check_engine" },
+        { "label": "Brake system warning", "value": "light_brake" },
+        { "label": "None of the above", "value": "light_none" }
+      ]
+    },
+    {
+      "id": "headlight_behavior",
+      "text": "How do the headlights behave when turned on (with the engine off)?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Headlights are bright and steady", "value": "headlights_normal" },
+        { "label": "Headlights are noticeably dim", "value": "headlights_dim" },
+        { "label": "Headlights flicker or pulse", "value": "headlights_flickering" },
+        { "label": "Headlights do not turn on at all", "value": "headlights_off" }
+      ]
+    },
+    {
+      "id": "battery_age",
+      "text": "What is the approximate age of the vehicle's battery?",
+      "type": "select",
+      "required": true,
+      "options": [
+        { "label": "Less than 1 year", "value": "battery_less_1_year" },
+        { "label": "Between 1 and 3 years", "value": "battery_1_to_3_years" },
+        { "label": "More than 3 years", "value": "battery_over_3_years" },
+        { "label": "Unknown", "value": "battery_age_unknown" }
+      ]
+    },
+    {
+      "id": "engine_temperature",
+      "text": "What does the engine temperature gauge indicate during or after driving?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Temperature is in the normal range", "value": "temp_normal" },
+        { "label": "Temperature is above normal (overheating zone)", "value": "temp_overheating" },
+        { "label": "Temperature gauge stays at cold even after extended driving", "value": "temp_stays_cold" }
+      ]
+    },
+    {
+      "id": "coolant_level",
+      "text": "What is the current coolant level in the reservoir?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Coolant level is within the normal range", "value": "coolant_full" },
+        { "label": "Coolant level is below the normal range", "value": "coolant_low" }
+      ]
+    },
+    {
+      "id": "oil_level",
+      "text": "What is the engine oil level as indicated on the dipstick?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Oil level is normal (between min and max marks)", "value": "oil_level_normal" },
+        { "label": "Oil level is slightly below minimum", "value": "oil_level_low" },
+        { "label": "Oil level is critically low or not visible on dipstick", "value": "oil_level_very_low" }
+      ]
+    },
+    {
+      "id": "brake_behavior",
+      "text": "How would you describe the brake behavior?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Brakes feel and sound normal", "value": "brakes_normal" },
+        { "label": "High-pitched squealing noise when braking", "value": "brakes_squealing" },
+        { "label": "Grinding or scraping noise when braking", "value": "brakes_grinding" },
+        { "label": "Brake pedal feels soft or spongy", "value": "brakes_soft_pedal" },
+        { "label": "Brake pedal pulsates when pressed", "value": "brakes_pulsating" }
+      ]
+    },
+    {
+      "id": "visible_leaks",
+      "text": "Are there any visible fluid spots or puddles under the vehicle after parking?",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        { "label": "Dark brown or black spots (engine oil)", "value": "leak_dark_oil" },
+        { "label": "Green, orange, or pink fluid (coolant)", "value": "leak_green_or_orange_coolant" },
+        { "label": "Clear or light-colored fluid (brake fluid)", "value": "leak_clear_or_light_brake_fluid" },
+        { "label": "Reddish fluid (transmission or power steering)", "value": "leak_reddish_transmission" },
+        { "label": "No visible leaks", "value": "leak_none" }
+      ]
+    },
+    {
+      "id": "unusual_sounds",
+      "text": "Do you hear any unusual sounds coming from the vehicle?",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        { "label": "Knocking or tapping from the engine", "value": "sound_knocking_engine" },
+        { "label": "Whining or squealing from the belt area", "value": "sound_whining_belt" },
+        { "label": "Grinding noise (not from brakes)", "value": "sound_grinding" },
+        { "label": "Hissing sound from the engine bay", "value": "sound_hissing" },
+        { "label": "Rattling from underneath or exhaust area", "value": "sound_rattling" },
+        { "label": "No unusual sounds", "value": "sound_none" }
+      ]
+    },
+    {
+      "id": "exhaust_appearance",
+      "text": "What does the exhaust emission look like?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Normal (barely visible or clear)", "value": "exhaust_normal" },
+        { "label": "Thick white smoke", "value": "exhaust_white_smoke" },
+        { "label": "Black smoke", "value": "exhaust_black_smoke" },
+        { "label": "Blue or grey smoke", "value": "exhaust_blue_smoke" }
+      ]
+    },
+    {
+      "id": "steering_behavior",
+      "text": "How does the steering feel while driving?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Steering feels normal and responsive", "value": "steering_normal" },
+        { "label": "Steering wheel vibrates noticeably", "value": "steering_vibrating" },
+        { "label": "Vehicle pulls to one side", "value": "steering_pulling_side" },
+        { "label": "Steering feels unusually heavy or stiff", "value": "steering_stiff" }
+      ]
+    },
+    {
+      "id": "tire_condition",
+      "text": "What is the visible condition of the tires?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Tires appear to be in good condition", "value": "tires_good_condition" },
+        { "label": "Uneven tread wear is visible", "value": "tires_uneven_wear" },
+        { "label": "One or more tires appear underinflated", "value": "tires_low_pressure" },
+        { "label": "Visible damage such as cuts, bulges, or cracks", "value": "tires_visible_damage" }
+      ]
+    },
+    {
+      "id": "engine_performance",
+      "text": "How would you describe the overall engine performance?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        { "label": "Engine runs smoothly", "value": "performance_normal" },
+        { "label": "Engine idles roughly or unevenly", "value": "performance_rough_idle" },
+        { "label": "Noticeable loss of power during acceleration", "value": "performance_loss_power" },
+        { "label": "Engine stalls or cuts out unexpectedly", "value": "performance_stalling" },
+        { "label": "Engine misfires or hesitates", "value": "performance_misfiring" }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "premises": ["engine_slow_crank", "headlights_dim"],
+      "conclusion": "electrical_system_weak",
+      "conclusion_label": "Weak Electrical System Detected",
+      "explanation": "Slow engine cranking combined with dim headlights indicates that the electrical system is not delivering sufficient power. This is typically caused by a weak or discharged battery.",
+      "recommendation": "",
+      "category": "intermediate"
+    },
+    {
+      "id": "R02",
+      "premises": ["light_battery", "headlights_flickering"],
+      "conclusion": "charging_system_malfunction",
+      "conclusion_label": "Charging System Malfunction Detected",
+      "explanation": "The battery warning light combined with flickering headlights suggests that the vehicle's charging system is not maintaining proper voltage output.",
+      "recommendation": "",
+      "category": "intermediate"
+    },
+    {
+      "id": "R03",
+      "premises": ["temp_overheating", "coolant_low"],
+      "conclusion": "cooling_system_deficiency",
+      "conclusion_label": "Cooling System Deficiency Detected",
+      "explanation": "Engine overheating with low coolant level indicates the cooling system cannot adequately regulate engine temperature, likely due to coolant loss or circulation failure.",
+      "recommendation": "",
+      "category": "intermediate"
+    },
+    {
+      "id": "R04",
+      "premises": ["oil_level_very_low", "light_oil_pressure"],
+      "conclusion": "lubrication_system_critical",
+      "conclusion_label": "Critical Lubrication System Warning",
+      "explanation": "Critically low oil level combined with the oil pressure warning light indicates the engine lubrication system is compromised, risking serious engine damage.",
+      "recommendation": "",
+      "category": "intermediate"
+    },
+    {
+      "id": "R05",
+      "premises": ["electrical_system_weak", "battery_over_3_years"],
+      "conclusion": "diagnosis_battery_end_of_life",
+      "conclusion_label": "Probable Battery End of Life",
+      "explanation": "The weak electrical system combined with a battery older than 3 years strongly suggests the battery has reached the end of its useful service life and can no longer hold an adequate charge.",
+      "recommendation": "Have the battery load-tested at a service center. If confirmed, replace the battery. Also inspect battery terminals and cables for corrosion or loose connections.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R06",
+      "premises": ["charging_system_malfunction", "sound_whining_belt"],
+      "conclusion": "diagnosis_alternator_failure",
+      "conclusion_label": "Probable Alternator Failure",
+      "explanation": "A charging system malfunction accompanied by a whining or squealing sound from the belt area indicates a probable alternator failure. The alternator may have worn bearings or internal component damage.",
+      "recommendation": "Have the alternator output voltage tested professionally. Inspect the serpentine or drive belt for wear, cracks, or improper tension. Replace the alternator if output is below specification.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R07",
+      "premises": ["engine_clicking_sound", "headlights_normal"],
+      "conclusion": "diagnosis_starter_motor_issue",
+      "conclusion_label": "Probable Starter Motor Issue",
+      "explanation": "A rapid clicking sound when attempting to start the vehicle, while the headlights remain bright, suggests the battery has sufficient charge but the starter motor is failing to engage. This points to a probable starter motor or starter solenoid malfunction.",
+      "recommendation": "Have the starter motor and solenoid inspected and tested. Check starter circuit wiring and connections. Replacement of the starter motor may be required.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R08",
+      "premises": ["engine_cranks_no_start", "light_check_engine"],
+      "conclusion": "diagnosis_ignition_or_fuel",
+      "conclusion_label": "Probable Ignition or Fuel System Issue",
+      "explanation": "The engine cranks but does not start, and the check engine light is on. This combination suggests a probable issue with the ignition system (spark plugs, ignition coils) or the fuel delivery system (fuel pump, fuel filter, injectors).",
+      "recommendation": "Have the on-board diagnostic (OBD-II) codes read with a scan tool. Inspect spark plugs and ignition coils. Check fuel pressure and fuel pump operation. A professional diagnostic scan is recommended.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R09",
+      "premises": ["cooling_system_deficiency", "leak_green_or_orange_coolant"],
+      "conclusion": "diagnosis_coolant_leak",
+      "conclusion_label": "Probable Coolant Leak",
+      "explanation": "A cooling system deficiency combined with visible coolant leaks under the vehicle indicates a leak in the cooling circuit. Common sources include the radiator, hoses, water pump seal, or heater core.",
+      "recommendation": "Have the cooling system pressure-tested to locate the leak. Inspect the radiator, all coolant hoses and clamps, the water pump, and heater core connections. Do not continue driving with critically low coolant to avoid engine damage.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R10",
+      "premises": ["cooling_system_deficiency", "exhaust_white_smoke"],
+      "conclusion": "diagnosis_head_gasket_suspect",
+      "conclusion_label": "Possible Head Gasket Issue",
+      "explanation": "Cooling system deficiency (overheating with low coolant) combined with thick white exhaust smoke may indicate a head gasket breach. A failed head gasket can allow coolant to enter the combustion chambers, producing white smoke and causing progressive coolant loss.",
+      "recommendation": "This is a potentially serious condition. Have a combustion leak test (block test) performed. Check the engine oil for coolant contamination (milky appearance on the dipstick or oil filler cap). A professional head gasket inspection is strongly recommended. Avoid driving the vehicle until inspected.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R11",
+      "premises": ["temp_overheating", "coolant_full"],
+      "conclusion": "diagnosis_thermostat_or_fan",
+      "conclusion_label": "Probable Thermostat or Cooling Fan Issue",
+      "explanation": "The engine is overheating despite the coolant level being adequate. This suggests coolant may not be circulating properly, pointing to a probable thermostat failure (stuck in the closed position) or a malfunctioning cooling fan.",
+      "recommendation": "Have the thermostat tested for proper opening function. Verify that the cooling fan engages when the engine reaches operating temperature. Inspect for radiator blockage or restricted airflow. Replace the thermostat or cooling fan as needed.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R12",
+      "premises": ["brakes_grinding", "light_brake"],
+      "conclusion": "diagnosis_severe_brake_wear",
+      "conclusion_label": "Probable Severe Brake Wear",
+      "explanation": "A grinding noise during braking combined with the brake warning light indicates the brake pads have likely worn past their safe service limit. Continued driving in this condition risks rotor damage and significantly reduced braking effectiveness.",
+      "recommendation": "Immediate professional brake inspection is recommended. Check brake pad thickness, rotor condition, and brake fluid level. Replace pads and potentially resurface or replace rotors. This is a safety-critical service — do not delay.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R13",
+      "premises": ["tires_uneven_wear", "steering_pulling_side"],
+      "conclusion": "diagnosis_wheel_alignment",
+      "conclusion_label": "Probable Wheel Alignment Issue",
+      "explanation": "Uneven tire tread wear combined with the vehicle pulling to one side strongly suggests the wheel alignment is out of manufacturer specification. Misalignment accelerates tire wear and degrades vehicle handling and safety.",
+      "recommendation": "Have a professional four-wheel alignment performed. Inspect suspension components (tie rods, ball joints, control arm bushings) for wear that may have caused the misalignment. Rotate or replace tires if wear is uneven or severe.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R14",
+      "premises": ["lubrication_system_critical", "exhaust_blue_smoke"],
+      "conclusion": "diagnosis_engine_oil_burning",
+      "conclusion_label": "Probable Engine Oil Burning",
+      "explanation": "A critical lubrication system status combined with blue or grey exhaust smoke indicates the engine is likely burning oil internally. This may be caused by worn piston rings, valve stem seals, or other internal engine wear.",
+      "recommendation": "Perform an oil consumption monitoring test over a defined interval. Check the PCV (Positive Crankcase Ventilation) valve. Inspect for external oil leaks. An internal engine inspection may be necessary to determine the extent of wear. Monitor oil level frequently until repaired.",
+      "category": "diagnosis"
+    },
+    {
+      "id": "R15",
+      "premises": ["brakes_soft_pedal", "leak_clear_or_light_brake_fluid"],
+      "conclusion": "diagnosis_brake_fluid_leak",
+      "conclusion_label": "Probable Brake Fluid Leak",
+      "explanation": "A soft or spongy brake pedal combined with visible clear or light-colored fluid leaks strongly suggests a hydraulic brake system leak. Loss of brake fluid progressively reduces braking effectiveness and represents a serious safety hazard.",
+      "recommendation": "Do not drive the vehicle until the brake system has been professionally inspected. Have a technician check all brake lines, calipers, wheel cylinders, and the master cylinder for leaks. The brake system must be repaired and properly bled before the vehicle is returned to service.",
+      "category": "diagnosis"
+    }
+  ]
+}

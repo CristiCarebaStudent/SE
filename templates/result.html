@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnosis Results — Expert System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <span class="logo-icon">&#128663;</span>
+                <h1>Analysis Complete</h1>
+            </div>
+            <p class="subtitle">
+                Based on the symptoms you described, here is what our expert system found.
+                Review the findings below and consider the recommended actions.
+            </p>
+        </header>
+
+        <!-- Summary Banner -->
+        {% if result.diagnoses %}
+        <div class="summary-banner found">
+            <span class="summary-icon">&#9888;&#65039;</span>
+            <div>
+                <strong>{{ result.diagnoses | length }} probable issue{{ 's' if result.diagnoses | length > 1 else '' }} identified</strong>
+                <p>The system matched your symptoms against {{ result.triggered_rules | length }} rule{{ 's' if result.triggered_rules | length > 1 else '' }} in {{ result.iterations }} inference pass{{ 'es' if result.iterations > 1 else '' }}.</p>
+            </div>
+        </div>
+        {% else %}
+        <div class="summary-banner none">
+            <span class="summary-icon">&#9989;</span>
+            <div>
+                <strong>No specific issues identified</strong>
+                <p>The reported symptoms didn't match a known problem pattern. See the recommendation below.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Preliminary Diagnoses (shown first — the user cares most about this) -->
+        <section class="result-section diagnoses-section">
+            <h2><span class="section-icon">&#128300;</span> What We Found</h2>
+
+            {% if result.diagnoses %}
+            <div class="diagnoses-list">
+                {% for diag in result.diagnoses %}
+                <div class="diagnosis-card">
+                    <div class="diagnosis-header">
+                        <span class="diagnosis-number">{{ loop.index }}</span>
+                        <h3 class="diagnosis-title">{{ diag.conclusion_label }}</h3>
+                    </div>
+
+                    <div class="diagnosis-body">
+                        <div class="why-box">
+                            <h4><span class="mini-icon">&#128172;</span> Why we think this</h4>
+                            <p>{{ diag.explanation }}</p>
+                        </div>
+
+                        {% if diag.recommendation %}
+                        <div class="recommendation-box">
+                            <h4><span class="mini-icon">&#128736;</span> What you should do</h4>
+                            <p>{{ diag.recommendation }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="fallback-message">
+                <h3>No Clear Diagnosis Could Be Determined</h3>
+                <p>
+                    The symptoms you described don't match a known problem pattern in our
+                    knowledge base. This doesn't mean nothing is wrong — it may be an issue
+                    that falls outside the scope of this tool.
+                </p>
+                <p>
+                    <strong>Our recommendation:</strong> Have your vehicle inspected by a
+                    qualified mechanic who can perform hands-on and instrument-based diagnostics.
+                </p>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- What you reported -->
+        <section class="result-section">
+            <h2><span class="section-icon">&#128203;</span> What You Reported</h2>
+            {% if result.initial_facts %}
+            <ul class="fact-list">
+                {% for fact in result.initial_facts %}
+                <li>
+                    <span class="fact-badge initial">{{ fact_labels.get(fact, fact) }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="no-data">No symptoms were selected.</p>
+            {% endif %}
+        </section>
+
+        <!-- How the system reasoned (collapsible for cleaner UX) -->
+        <section class="result-section">
+            <h2 class="collapsible-header" id="reasoning-toggle">
+                <span class="section-icon">&#9881;</span> How the System Reasoned
+                <span class="toggle-indicator">&#9660;</span>
+            </h2>
+
+            <div class="collapsible-body" id="reasoning-body">
+                <p class="meta-info">
+                    The inference engine ran <strong>{{ result.iterations }}</strong> pass{{ 'es' if result.iterations > 1 else '' }}
+                    over the rule base and activated <strong>{{ result.triggered_rules | length }}</strong> rule{{ 's' if result.triggered_rules | length > 1 else '' }}.
+                </p>
+
+                {% if result.triggered_rules %}
+                <div class="rules-list">
+                    {% for rule in result.triggered_rules %}
+                    <div class="rule-card {{ rule.category }}">
+                        <div class="rule-header">
+                            <span class="rule-id">Rule {{ rule.id }}</span>
+                            <span class="rule-category-badge {{ rule.category }}">
+                                {% if rule.category == 'intermediate' %}Intermediate Step{% else %}Final Diagnosis{% endif %}
+                            </span>
+                        </div>
+                        <div class="rule-body">
+                            <div class="rule-logic">
+                                <span class="rule-label">IF</span>
+                                <span class="premises">
+                                    {% for premise in rule.premises %}
+                                    <span class="fact-badge premise">{{ fact_labels.get(premise, premise) }}</span>
+                                    {% if not loop.last %}<span class="logic-op">AND</span>{% endif %}
+                                    {% endfor %}
+                                </span>
+                            </div>
+                            <div class="rule-logic">
+                                <span class="rule-label">THEN</span>
+                                <span class="fact-badge conclusion">{{ rule.conclusion_label }}</span>
+                            </div>
+                            {% if rule.explanation %}
+                            <p class="rule-explanation">{{ rule.explanation }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="no-data">No rules were triggered based on the selected symptoms.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Inferred Facts Summary -->
+        {% if result.inferred_facts %}
+        <section class="result-section">
+            <h2><span class="section-icon">&#128161;</span> All Inferred Facts</h2>
+            <ul class="fact-list">
+                {% for fact in result.inferred_facts %}
+                <li>
+                    <span class="fact-badge inferred">{{ fact_labels.get(fact, fact) }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <!-- Disclaimer -->
+        <section class="result-section disclaimer-section">
+            <h2><span class="section-icon">&#9888;</span> Please Keep in Mind</h2>
+            <p>
+                This tool provides a <strong>preliminary, rule-based assessment</strong> for
+                academic and informational purposes. The issues listed above are
+                <em>probable</em> based on the symptoms you selected — they are not
+                confirmed diagnoses.
+            </p>
+            <p>
+                Always have a qualified automotive technician inspect your vehicle
+                and confirm findings with professional diagnostic equipment before
+                scheduling any repairs.
+            </p>
+        </section>
+
+        <!-- Actions -->
+        <div class="form-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <span class="btn-icon">&#8634;</span> Run Another Analysis
+            </a>
+        </div>
+
+        <footer>
+            <p>Expert Systems — University Project &middot; Forward Chaining Inference</p>
+        </footer>
+    </div>
+
+    <script>
+        // Collapsible reasoning section
+        document.getElementById("reasoning-toggle").addEventListener("click", function () {
+            var body = document.getElementById("reasoning-body");
+            var indicator = this.querySelector(".toggle-indicator");
+            if (body.classList.contains("collapsed")) {
+                body.classList.remove("collapsed");
+                indicator.textContent = "\u25BC";
+            } else {
+                body.classList.add("collapsed");
+                indicator.textContent = "\u25B6";
+            }
+        });
+    </script>
+</body>
+</html>
