@@ -153,60 +153,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Initial state
-    updateProgress(   });
-    });
-
-    // ---------------------------------------------------------------
-    // 4. Form validation
-    // ---------------------------------------------------------------
-    form.addEventListener("submit", function (e) {
-        var valid = true;
-
-        questionCards.forEach(function (card) {
-            var isRequired = card.getAttribute("data-required") === "true";
-            card.classList.remove("validation-error");
-
-            if (!isRequired) return;
-
-            var qid = card.getAttribute("data-question-id");
-
-            var radios = card.querySelectorAll('input[type="radio"][name="' + qid + '"]');
-            if (radios.length > 0) {
-                if (!Array.from(radios).some(function (r) { return r.checked; })) {
-                    card.classList.add("validation-error");
-                    valid = false;
-                }
-                return;
-            }
-
-            var select = card.querySelector('select[name="' + qid + '"]');
-            if (select && !select.value) {
-                card.classList.add("validation-error");
-                valid = false;
-            }
-        });
-
-        if (!valid) {
-            e.preventDefault();
-            var firstError = form.querySelector(".validation-error");
-            if (firstError) {
-                firstError.scrollIntoView({ behavior: "smooth", block: "center" });
-            }
-        }
-    });
-
-    // ---------------------------------------------------------------
-    // 5. Reset handler
-    // ---------------------------------------------------------------
-    form.addEventListener("reset", function () {
-        setTimeout(function () {
-            questionCards.forEach(function (card) {
-                card.classList.remove("answered", "validation-error");
-            });
-            updateProgress();
-        }, 10);
-    });
-
-    // Initial state
     updateProgress();
 });
+
+
+    
